@@ -3,338 +3,319 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>SevenStarsJP — 業務の自動化とWebサイト制作</title>
-<meta name="description" content="業務の自動化（Python・Google Apps Script・Excel）の事例と、Webサイトのデザイン見本。" />
-<meta property="og:title" content="SevenStarsJP — 業務の自動化とWebサイト制作" />
-<meta property="og:description" content="業務の自動化（Python・Google Apps Script・Excel）の事例と、Webサイトのデザイン見本。" />
+<title>長原 京一｜ITエンジニア（大阪府八尾市）</title>
+<meta name="description" content="業務の自動化とWebサイトの制作。毎日くり返す入力や集計を、自動で回るようにします。" />
+<meta property="og:title" content="長原 京一｜ITエンジニア（大阪府八尾市）" />
+<meta property="og:description" content="業務の自動化とWebサイトの制作。毎日くり返す入力や集計を、自動で回るようにします。" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://sevenstarsjp.github.io/portfolio/" />
 <meta property="og:image" content="https://sevenstarsjp.github.io/portfolio/cases/img/thumb-coconala-business.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f3a5f'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231693ad'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
+  /* 案2「一語の差し色」：参考＝CRAFT MILES（色と角丸）と FPコンサルティング（見出しの大きさと組み）の実測。
+     見出し 80px 太字・字間-0.02em・行間1.25／本文 16px 行間2.1／大きな角丸の面・丸い押しボタン・影なし */
   :root {
-    --ink: #1d2733;
-    --sub: #5a6573;
-    --line: #d5dbe2;
+    --ink: #1e1e1e;
+    --sub: #444444;
+    --muted: #5c5c5c;
+    --line: #dde5e8;
     --bg: #ffffff;
-    --paper: #f4f6f8;
-    --navy: #1f3a5f;
-    --navy-deep: #16293f;
-    --accent: #c8501e;
-    --accent-deep: #a8411a;
-    --wrap: 1120px;
-    --gut: 24px;
-    --font: "BIZ UDPGothic", "BIZ UDPゴシック", "Yu Gothic UI", "Meiryo", sans-serif;
+    --tint: #eef6f8;
+    --accent: #1693ad;      /* 大きな文字・押しボタンの地（白い文字は 18px 太字＝大きな文字の基準で読める） */
+    --accent-deep: #0f6f85; /* 小さな文字の差し色・押したとき */
+    --wrap: 1200px;
+    --font: "Zen Kaku Gothic New", "Yu Gothic", "YuGothic", "Hiragino Sans", "Meiryo", sans-serif;
   }
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 16px;
-    line-height: 1.85;
-    -webkit-font-smoothing: antialiased;
-    word-break: auto-phrase;
-    line-break: strict;
+    margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font);
+    font-size: 16px; line-height: 2.1; letter-spacing: 0.06em;
+    overflow-wrap: anywhere;
   }
+  h1, h2, h3, p, dd, li, span { word-break: auto-phrase; }
   img { max-width: 100%; height: auto; display: block; }
-  a { color: inherit; }
-  .wrap { width: min(100% - var(--gut) * 2, var(--wrap)); margin-inline: auto; }
-  .ph { display: inline-block; }
+  a { color: var(--accent-deep); }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+  .skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 16px; z-index: 100; }
+  .skip:focus { left: 8px; }
 
-  .skip {
-    position: absolute; left: 8px; top: -60px; z-index: 100;
-    background: var(--navy); color: #fff; padding: 8px 14px; text-decoration: none;
-  }
-  .skip:focus { top: 8px; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  /* 上の帯 */
+  .site-head { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.97); border-bottom: 1px solid transparent; }
+  .site-head.scrolled { border-bottom-color: var(--line); }
+  .head-in { height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: baseline; gap: 14px; color: var(--ink); text-decoration: none; line-height: 1.4; }
+  .brand b { font-size: 22px; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; }
+  .brand span { font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .nav { display: flex; align-items: center; gap: 32px; }
+  .nav a { font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: 0.04em; }
+  .nav a:hover { color: var(--accent-deep); }
+  .nav .pill { color: #fff; background: var(--accent); padding: 12px 28px; border-radius: 100px; font-weight: 700; }
+  .nav .pill:hover { color: #fff; background: var(--accent-deep); }
+  .menu-btn { display: none; width: 48px; height: 48px; border: 0; background: transparent; color: var(--ink); cursor: pointer; align-items: center; justify-content: center; }
 
-  /* ── ボタン ── */
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    min-height: 52px; padding: 12px 26px;
-    font: 700 16px/1.4 var(--font); text-decoration: none;
-    border: 2px solid var(--accent); border-radius: 3px;
-    background: var(--accent); color: #fff;
-    transition: background-color .2s, border-color .2s, color .2s;
-  }
-  .btn:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
-  .btn.line { background: #fff; color: var(--navy); border-color: var(--navy); }
-  .btn.line:hover { background: var(--navy); color: #fff; }
-  .btn .arw { width: 14px; height: 14px; flex: none; }
-
-  /* ── 上の帯 ── */
-  .head {
-    position: sticky; top: 0; z-index: 50;
-    background: #fff; border-bottom: 1px solid var(--line);
-  }
-  .head .wrap { display: flex; align-items: center; gap: 28px; height: 72px; }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
-  .brand-mark { width: 30px; height: 30px; flex: none; }
-  .brand-name { display: block; font-weight: 700; font-size: 20px; letter-spacing: .02em; color: var(--navy); line-height: 1.2; }
-  .brand-sub { display: block; font-size: 12px; color: var(--sub); line-height: 1.3; }
-  .nav { display: flex; gap: 22px; }
-  .nav a { font-size: 15px; text-decoration: none; color: var(--ink); padding: 6px 0; border-bottom: 2px solid transparent; }
-  .nav a:hover { border-bottom-color: var(--navy); }
-  .head .btn { min-height: 44px; padding: 8px 18px; font-size: 15px; }
-  @media (max-width: 1020px) { .nav { display: none; } }
-  @media (max-width: 520px) {
-    .brand-sub { display: none; }
-    .head .btn { padding: 8px 12px; font-size: 14px; }
-  }
-  @media (max-width: 380px) {
-    .head .wrap { gap: 12px; }
-    .brand { gap: 8px; }
-    .brand-mark { width: 24px; height: 24px; }
-    .brand-name { font-size: 17px; }
-    .head .btn { min-height: 40px; padding: 6px 10px; font-size: 13px; }
-  }
-
-  /* ── 冒頭 ── */
-  .hero { padding: 72px 0 80px; border-bottom: 1px solid var(--line); }
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-  .kicker {
-    margin: 0 0 18px; padding-left: 14px; border-left: 4px solid var(--accent);
-    font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.5;
-  }
-  .hero h1 {
-    margin: 0; font-size: clamp(30px, 4vw, 46px); line-height: 1.4; font-weight: 700; letter-spacing: .01em;
-  }
+  /* 最初の画面 */
+  .hero { position: relative; padding: 72px 0 96px; overflow: hidden; }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px; }
+  .hero h1 { margin: 0; font-size: clamp(40px, 5.6vw, 80px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
   .hero h1 em { font-style: normal; color: var(--accent); }
-  .hero .lead { margin: 22px 0 0; font-size: 17px; color: var(--sub); }
-  .hero .acts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
-  .hero-fig { margin: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: #fff; }
-  .hero-fig img { width: 100%; aspect-ratio: 15 / 7; object-fit: cover; object-position: center; }
+  .hero .lead { margin: 36px 0 0; color: var(--sub); max-width: 30em; line-height: 2.19; }
+  .actions { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; background: var(--accent); color: #fff; padding: 16px 38px; border-radius: 100px; font-size: 18px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; line-height: 1.5; }
+  .btn:hover { background: var(--accent-deep); color: #fff; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .text-link { font-size: 16px; font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; line-height: 1.6; }
+  .text-link:hover { color: var(--accent-deep); }
+  .hero-art { position: relative; justify-self: end; width: min(660px, 100%); aspect-ratio: 660 / 680; background: var(--tint); border-radius: 48px 0 0 48px; margin-right: calc(-1 * max(24px, (100vw - var(--wrap)) / 2 + 24px)); }
+  .hero-art figure { position: absolute; margin: 0; display: grid; gap: 6px; }
+  .hero-art figcaption { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.4; }
+  .hero-art .before { left: 7%; top: 6%; width: 38%; }
+  .hero-art .before figcaption { color: var(--muted); }
+  .hero-art .after { right: 9%; bottom: 6%; width: 41%; }
+  .hero-art .after figcaption { color: var(--accent-deep); }
+  .hero-art .arrow { position: absolute; left: 41%; top: 39%; width: 15%; height: auto; color: var(--accent); }
+
+  /* 節 */
+  .sec { padding: 112px 0; }
+  .sec.tint { background: var(--tint); }
+  .sec-title { margin: 0 0 48px; font-size: 32px; font-weight: 700; letter-spacing: 0.15em; line-height: 1.4; }
+  .sec-note { margin: -28px 0 40px; color: var(--muted); font-size: 14px; }
+
+  /* できること */
+  .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .service { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 40px 44px 44px; }
+  .service h3 { margin: 0 0 12px; font-size: 24px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.5; }
+  .service p { margin: 0 0 18px; color: var(--sub); }
+  .dots { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .dots li { position: relative; padding-left: 20px; line-height: 1.8; }
+  .dots li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+  /* 事例 */
+  .cases { display: grid; gap: 72px; }
+  .case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; }
+  .case h3 { margin: 0 0 24px; font-size: 24px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.5; }
+  .case h3 small { display: block; font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0.08em; }
+  .ba { margin: 0; display: grid; gap: 16px; }
+  .ba div { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 16px; align-items: baseline; }
+  .ba dt { font-size: 14px; font-weight: 700; text-align: center; border-radius: 100px; padding: 2px 0; line-height: 1.8; }
+  .ba .now dt { background: #f0f0f0; color: var(--muted); }
+  .ba .next dt { background: var(--accent-deep); color: #fff; }
+  .ba dd { margin: 0; line-height: 1.95; }
+  .tech { margin: 22px 0 0; font-size: 14px; color: var(--muted); }
+  .case-img { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+  .samples-head { margin: 96px 0 8px; font-size: 22px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.5; }
+  .samples-note { margin: 0 0 28px; color: var(--muted); font-size: 14px; }
+  .samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .sample { color: var(--ink); text-decoration: none; display: grid; gap: 14px; }
+  .sample-img { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  .sample span { font-size: 15px; font-weight: 700; line-height: 1.6; }
+  .sample:hover span { color: var(--accent-deep); }
+
+  /* 進め方 */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .steps li { border-top: 2px solid var(--ink); padding: 24px 8px 0 0; display: grid; gap: 12px; align-content: start; }
+  .steps .no { font-size: 40px; font-weight: 700; color: var(--accent); line-height: 1; letter-spacing: 0; }
+  .steps p { margin: 0; line-height: 1.95; }
+  .after { margin: 36px 0 0; }
+
+  /* プロフィール */
+  .profile { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; }
+  .profile-name { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.4; }
+  .profile-meta { margin: 10px 0 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+  .profile-body p { margin: 0; }
+  .profile-body .tech { margin-top: 24px; }
+
+  /* ご相談 */
+  .contact { background: var(--tint); border-radius: 48px; padding: 80px clamp(24px, 6vw, 96px); display: grid; gap: 28px; }
+  .contact .sec-title { margin: 0; }
+  .contact p { margin: 0; color: var(--sub); max-width: 36em; }
+  .mail { display: grid; gap: 6px; }
+  .mail small { font-size: 14px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
+  .mail a { font-size: clamp(20px, 3vw, 30px); font-weight: 700; color: var(--ink); letter-spacing: 0.02em; line-height: 1.5; text-decoration: none; border-bottom: 3px solid var(--accent); justify-self: start; word-break: break-all; }
+  .mail a:hover { color: var(--accent-deep); }
+  .other { display: grid; gap: 12px; }
+  .other p { font-size: 15px; }
+  .other-links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .other-links a { font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none; border: 1px solid #b9c8cd; background: #fff; border-radius: 100px; padding: 8px 22px; line-height: 1.6; }
+  .other-links a:hover { border-color: var(--accent-deep); color: var(--accent-deep); }
+
+  /* いちばん下 */
+  .site-foot { padding: 64px 0 48px; font-size: 13px; color: var(--muted); line-height: 1.9; }
+  .legal { margin: 0 0 28px; display: grid; gap: 4px; }
+  .legal h2 { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; }
+  .legal div { display: grid; grid-template-columns: 10em minmax(0, 1fr); gap: 12px; }
+  .legal dt { font-weight: 500; }
+  .legal dd { margin: 0; }
+  .copy { margin: 0; }
+
+  @media (max-width: 1080px) {
+    .nav { gap: 22px; }
+    .brand span { display: none; }
+  }
   @media (max-width: 900px) {
-    .hero { padding: 44px 0 56px; }
-    .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
+    .head-in { height: 68px; }
+    html { scroll-padding-top: 68px; }
+    .brand { flex-direction: column; gap: 0; align-items: flex-start; }
+    .brand b { font-size: 18px; }
+    .brand span { display: block; font-size: 11px; }
+    .menu-btn { display: inline-flex; }
+    .nav { display: none; position: absolute; left: 0; right: 0; top: 68px; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 8px max(24px, env(safe-area-inset-left)) 24px; }
+    .nav.open { display: flex; }
+    .nav a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+    .nav .pill { margin-top: 16px; text-align: center; border-bottom: 0; }
+    .hero { padding: 32px 0 56px; }
+    .hero-in { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .hero .lead { margin-top: 22px; font-size: 15px; line-height: 2; }
+    .actions { margin-top: 28px; }
+    .hero-art { justify-self: end; width: calc(100% - 4px); border-radius: 32px 0 0 32px; margin-right: calc(-1 * max(24px, env(safe-area-inset-right))); }
+    .hero-art figcaption { font-size: 12px; }
+    .sec { padding: 80px 0; }
+    .sec-title { font-size: 26px; margin-bottom: 36px; }
+    .sec-note { margin-top: -18px; }
+    .services, .case, .profile, .steps { grid-template-columns: minmax(0, 1fr); }
+    .service { padding: 32px 26px 34px; }
+    .cases { gap: 64px; }
+    .case { gap: 28px; }
+    .samples { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .profile { gap: 24px; }
+    .contact { border-radius: 32px; padding: 56px 24px; }
   }
-
-  /* ── 段の共通 ── */
-  .sec { padding: 88px 0; }
-  .sec.gray { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .sec-head { margin-bottom: 40px; }
-  .sec-head h2 {
-    margin: 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.4; font-weight: 700; color: var(--navy);
-    display: flex; align-items: center; gap: 14px;
+  @media (max-width: 420px) {
+    .wrap { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+    .ba div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .ba dt { justify-self: start; padding: 2px 16px; }
+    .btn { padding: 15px 30px; }
+    .legal div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   }
-  .sec-head h2::before { content: ""; width: 6px; height: 1.1em; background: var(--navy); flex: none; }
-  .sec-head p { margin: 12px 0 0; color: var(--sub); }
-  @media (max-width: 640px) { .sec { padding: 60px 0; } .sec-head { margin-bottom: 28px; } }
-
-  .tech { margin: 14px 0 0; font-size: 14px; color: var(--sub); }
-  .tech b { color: var(--ink); font-weight: 700; margin-right: 6px; }
-
-  /* ── できること ── */
-  .service { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; }
-  .svc { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 32px 34px; }
-  .svc.main { border: 2px solid var(--navy); }
-  .svc h3 { margin: 0 0 18px; font-size: 21px; color: var(--navy); line-height: 1.4; }
-  .svc ul { list-style: none; margin: 0; padding: 0; }
-  .svc li { position: relative; padding-left: 22px; margin-bottom: 10px; }
-  .svc li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 8px; height: 8px; background: var(--accent); }
-  @media (max-width: 860px) { .service { grid-template-columns: 1fr; } .svc { padding: 26px 22px; } }
-
-  /* ── 事例 ── */
-  .case {
-    display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center;
-    padding: 36px 0; border-top: 1px solid var(--line);
-  }
-  .case:last-child { border-bottom: 1px solid var(--line); }
-  .case-img { display: block; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; transition: border-color .2s; }
-  .case-img:hover { border-color: var(--navy); }
-  .case h3 { margin: 0; font-size: 21px; line-height: 1.5; }
-  .case p { margin: 12px 0 0; }
-  @media (max-width: 860px) { .case { grid-template-columns: 1fr; gap: 20px; } }
-
-  /* ── デザイン見本 ── */
-  .note { margin: 0 0 32px; padding: 14px 18px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--navy); font-size: 15px; }
-  .samples { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 28px; }
-  .sample { text-decoration: none; display: block; }
-  .sample:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 36px; align-items: center; }
-  .sample-img { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: #fff; transition: border-color .2s; }
-  .sample:hover .sample-img { border-color: var(--navy); }
-  .sample h3 { margin: 16px 0 0; font-size: 19px; line-height: 1.5; color: var(--ink); }
-  .sample:first-child h3 { margin-top: 0; font-size: 22px; }
-  .sample:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
-  .sample p { margin: 8px 0 0; color: var(--ink); }
-  @media (max-width: 860px) {
-    .samples { grid-template-columns: 1fr; }
-    .sample:first-child { display: block; }
-    .sample:first-child h3 { margin-top: 16px; font-size: 19px; }
-  }
-
-  /* ── 進め方 ── */
-  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); background: #fff; }
-  .flow li { padding: 28px 28px 30px; border-left: 1px solid var(--line); }
-  .flow li:first-child { border-left: 0; }
-  .flow .no {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 36px; height: 36px; background: var(--navy); color: #fff; font-weight: 700; font-size: 17px; margin-bottom: 14px;
-  }
-  .flow p { margin: 0; }
-  @media (max-width: 860px) {
-    .flow { grid-template-columns: 1fr; }
-    .flow li { border-left: 0; border-top: 1px solid var(--line); }
-    .flow li:first-child { border-top: 0; }
-  }
-  .deliver-h { margin: 52px 0 18px; font-size: 21px; color: var(--navy); }
-  .deliver { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
-  .deliver li { position: relative; padding: 14px 16px 14px 46px; background: #fff; border: 1px solid var(--line); }
-  .deliver li svg { position: absolute; left: 16px; top: 50%; width: 18px; height: 18px; margin-top: -9px; }
-  @media (max-width: 760px) { .deliver { grid-template-columns: 1fr; } }
-
-  /* ── プロフィール ── */
-  .profile { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 48px; }
-  .profile p { margin: 0 0 18px; }
-  .stack { border-top: 2px solid var(--navy); padding-top: 18px; }
-  .stack h3 { margin: 0 0 10px; font-size: 17px; color: var(--navy); }
-  .stack p { margin: 0; font-size: 15px; }
-  @media (max-width: 860px) { .profile { grid-template-columns: 1fr; gap: 28px; } }
-
-  /* ── ご相談 ── */
-  .contact { background: var(--navy); color: #fff; padding: 80px 0; }
-  .contact h2 { margin: 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.4; }
-  .contact p { margin: 14px 0 0; color: #dfe6ee; }
-  .contact .acts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
-  .contact .btn.line { background: transparent; color: #fff; border-color: #fff; }
-  .contact .btn.line:hover { background: #fff; color: var(--navy); }
-  @media (max-width: 560px) { .contact .btn { width: 100%; } }
-
-  .foot { padding: 24px 0; font-size: 13px; color: var(--sub); border-top: 1px solid var(--line); }
 </style>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">本文へ移動</a>
 
-<header class="head">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="SevenStarsJP トップへ">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#1f3a5f"/><rect x="7" y="7" width="18" height="18" fill="none" stroke="#fff" stroke-width="3"/></svg>
-      <span>
-        <span class="brand-name">SevenStarsJP</span>
-        <span class="brand-sub">業務の自動化とWebサイト制作</span>
-      </span>
+<header class="site-head" id="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="長原 京一 トップへ">
+      <b>長原 京一</b>
+      <span>ITエンジニア／大阪府八尾市</span>
     </a>
-    <nav class="nav" aria-label="ページ内の案内">
+    <button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav" id="menu-btn">
+      <svg aria-hidden="true" width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 2h24M1 10h24M1 18h24"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="ページ内の案内">
       <a href="#service">できること</a>
       <a href="#cases">事例</a>
-      <a href="#samples">デザイン見本</a>
       <a href="#flow">進め方</a>
       <a href="#profile">プロフィール</a>
+      <a class="pill" href="#contact">ご相談</a>
     </nav>
-    <a class="btn" href="#contact">ご相談はこちら</a>
   </div>
 </header>
 
 <main id="main">
-
-  <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-in">
       <div>
-        <p class="kicker"><span class="ph">業務の自動化とWebサイト制作｜</span><span class="ph">法人・事業者様向け</span></p>
-        <h1 id="hero-title"><span class="ph">毎日の手作業を、</span><span class="ph"><em>ボタン一つ</em>で回る</span><span class="ph">ツールに置き換えます</span></h1>
-        <p class="lead">業務システムやWebサイトからの転記・集計を自動にするツールと、会社・お店のWebサイトを作っています。どちらも、パソコンにくわしくない方が毎日使える形でお渡しします。</p>
-        <div class="acts">
-          <a class="btn line" href="#cases">事例を見る</a>
-          <a class="btn" href="#contact">ご相談はこちら<svg class="arw" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        <h1 id="hero-title">面倒な作業を、<br><em>仕組み</em>に。</h1>
+        <p class="lead">毎日くり返す入力や集計を、自動で回るようにします。<br>会社やお店のWebサイトも作ります。</p>
+        <div class="actions">
+          <a class="btn" href="#contact">相談してみる<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="text-link" href="#cases">事例を見る</a>
         </div>
       </div>
-      <figure class="hero-fig">
-        <img src="cases/img/thumb-coconala-business.png" width="1200" height="800" alt="業務システムから決まった条件で情報を集め、ツールで前回分との違いを判定し、Excelの台帳にまとめる流れの図" fetchpriority="high" />
-      </figure>
+      <div class="hero-art">
+        <figure class="before">
+          <img src="img/hero-before.png" width="607" height="505" alt="資料に埋もれて頭を抱える人の絵" fetchpriority="high" />
+          <figcaption>いま</figcaption>
+        </figure>
+        <svg class="arrow" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 C 60 20, 92 44, 100 96"/><path d="M84 84 L100 98 L112 78"/></svg>
+        <figure class="after">
+          <img src="img/hero-after.png" width="559" height="504" alt="グラフを見ながら落ち着いて仕事をする人の絵" />
+          <figcaption>これから</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <section class="sec gray" id="service" aria-labelledby="service-title">
+  <section class="sec" id="service" aria-labelledby="service-title">
     <div class="wrap">
-      <div class="sec-head"><h2 id="service-title">できること</h2></div>
-      <div class="service">
-        <div class="svc main">
-          <h3>業務の自動化</h3>
-          <ul>
-            <li>ログインが必要な業務システムやWebサイトから、決まった条件で情報を集めてExcelにまとめる</li>
-            <li>前回分との違い（新規・変更・終了など）の判定、手入力した内容の次回への引き継ぎ</li>
-            <li>在庫や空き状況の監視と通知、条件を決めた自動の発注</li>
-            <li>Googleスプレッドシートの作業の自動化（Google Apps Script）</li>
-            <li>既存のExcelやツールの改修・高速化</li>
+      <h2 class="sec-title" id="service-title">できること</h2>
+      <div class="services">
+        <div class="service">
+          <h3>作業の自動化</h3>
+          <p>人が毎日くり返している作業を、パソコンに任せます。</p>
+          <ul class="dots">
+            <li>業務システムからExcelへの転記と集計</li>
+            <li>在庫や空き状況の見張りと通知</li>
+            <li>Googleスプレッドシートの作業</li>
           </ul>
         </div>
-        <div class="svc">
-          <h3>Webサイトの制作</h3>
-          <ul>
-            <li>会社・医院・教室などのWebサイト</li>
-            <li>講座やサービスの紹介ページ（LP）</li>
-            <li>スマホ表示への対応</li>
-            <li>既存のサイトの修正・更新</li>
+        <div class="service">
+          <h3>Webサイト</h3>
+          <p>会社やお店のWebサイトを作ります。スマホでも読みやすく仕上げます。</p>
+          <ul class="dots">
+            <li>会社・医院・教室のサイト</li>
+            <li>サービスの紹介ページ</li>
+            <li>いまのサイトの手直し</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="cases" aria-labelledby="cases-title">
+  <section class="sec tint" id="cases" aria-labelledby="cases-title">
     <div class="wrap">
-      <div class="sec-head">
-        <h2 id="cases-title">これまでの事例</h2>
-        <p>お客様の名前は伏せて載せています。画面と値は説明用の見本です。</p>
+      <h2 class="sec-title" id="cases-title">事例</h2>
+      <p class="sec-note">お客様の名前は伏せて載せています。画面と値は説明用の見本です。</p>
+      <div class="cases">
+        <article class="case">
+          <div>
+            <h3><small>不動産会社様</small>物件情報の台帳づくり</h3>
+            <dl class="ba">
+              <div class="now"><dt>いま</dt><dd>業務システムから物件情報を集めて、Excelの台帳にまとめる</dd></div>
+              <div class="next"><dt>これから</dt><dd>決まった条件で集めて1つの台帳にまとめ、前回との違いの判定と、手で入れた内容の次回への引き継ぎまで自動で行う</dd></div>
+            </dl>
+            <p class="tech">使った技術　Python・Playwright・Excel</p>
+          </div>
+          <a class="case-img" href="cases/img/case-realestate.png" target="_blank" rel="noopener">
+            <img src="cases/img/case-realestate.png" width="1200" height="900" loading="lazy" decoding="async" alt="事例の説明図：これまでの手作業と、ツールの導入後の流れ（物件情報の台帳づくり）" />
+          </a>
+        </article>
+        <article class="case">
+          <div>
+            <h3><small>小売店様</small>卸サイトの入荷待ちと仕入れ</h3>
+            <dl class="ba">
+              <div class="now"><dt>いま</dt><dd>品切れの商品が入荷したかを、卸のサイトで確かめる</dd></div>
+              <div class="next"><dt>これから</dt><dd>入荷を見張り、条件を満たしたら注文まで自動で進める。72時間の連続稼働を確かめてからお渡ししました</dd></div>
+            </dl>
+            <p class="tech">使った技術　Python・requests・Excel</p>
+          </div>
+          <a class="case-img" href="cases/img/case-wholesale.png" target="_blank" rel="noopener">
+            <img src="cases/img/case-wholesale.png" width="1200" height="900" loading="lazy" decoding="async" alt="事例の説明図：これまでの手作業と、ツールの導入後の流れ（卸サイトの入荷監視と仕入れ）" />
+          </a>
+        </article>
       </div>
 
-      <article class="case">
-        <a class="case-img" href="cases/img/case-realestate.png" target="_blank" rel="noopener">
-          <img src="cases/img/case-realestate.png" width="1200" height="900" loading="lazy" decoding="async" alt="事例の説明図：これまでの手作業と、ツールの導入後の流れ（物件情報の台帳づくり）" />
-        </a>
-        <div>
-          <h3>不動産会社様：物件情報の台帳づくりの自動化</h3>
-          <p>業務システムから決まった条件で物件情報を集め、1つのExcelの台帳にまとめるWindowsアプリ。前回との違いの判定と、手入力した内容の次回への引き継ぎまで自動で行います。</p>
-          <p class="tech"><b>技術</b>Python・Playwright・Excel</p>
-        </div>
-      </article>
-
-      <article class="case">
-        <a class="case-img" href="cases/img/case-wholesale.png" target="_blank" rel="noopener">
-          <img src="cases/img/case-wholesale.png" width="1200" height="900" loading="lazy" decoding="async" alt="事例の説明図：これまでの手作業と、ツールの導入後の流れ（卸サイトの入荷監視と仕入れ）" />
-        </a>
-        <div>
-          <h3>小売店様：卸サイトの入荷監視と自動の仕入れ</h3>
-          <p>品切れの商品の入荷を監視し、条件を満たしたときに注文まで進めるWindowsアプリ。72時間の連続稼働を確かめてからお渡ししました。</p>
-          <p class="tech"><b>技術</b>Python・requests・Excel</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="sec gray" id="samples" aria-labelledby="samples-title">
-    <div class="wrap">
-      <div class="sec-head"><h2 id="samples-title">Webサイトのデザイン見本</h2></div>
-      <p class="note">架空の会社・医院・講座を題材にした自主制作の見本です（実案件の納品物ではありません）。</p>
+      <h3 class="samples-head">Webサイトの見本</h3>
+      <p class="samples-note">架空の会社・医院・講座を題材にした自主制作の見本です（実際の納品物ではありません）。</p>
       <div class="samples">
         <a class="sample" href="samples/corporate/index.html">
           <div class="sample-img"><img src="cases/img/sample-corporate.png" width="1200" height="900" loading="lazy" decoding="async" alt="会社のサイトのデザイン見本の最初の画面" /></div>
-          <div>
-            <h3>ナナホシ精工（架空の精密部品メーカー）</h3>
-            <p>会社のサイトのデザイン見本。事業内容・数字で見る会社・採用情報・会社概要をまとめました。</p>
-            <p class="tech"><b>技術</b>HTML・CSS・JavaScript・Responsive</p>
-          </div>
+          <span>ナナホシ精工（架空の精密部品メーカー）</span>
         </a>
         <a class="sample" href="samples/clinic/index.html">
           <div class="sample-img"><img src="cases/img/sample-clinic.png" width="1200" height="900" loading="lazy" decoding="async" alt="医院のサイトのデザイン見本の最初の画面" /></div>
-          <h3>ななほし台内科・胃腸内科クリニック（架空）</h3>
-          <p>医院のサイトのデザイン見本。診療時間とWEB予約を最初の画面に置きました。</p>
-          <p class="tech"><b>技術</b>HTML・CSS・JavaScript・Responsive</p>
+          <span>ななほし台内科・胃腸内科クリニック（架空）</span>
         </a>
         <a class="sample" href="samples/course/index.html">
           <div class="sample-img"><img src="cases/img/sample-course.png" width="1200" height="900" loading="lazy" decoding="async" alt="講座の紹介ページのデザイン見本の最初の画面" /></div>
-          <h3>はじめての経理 オンライン講座（架空）</h3>
-          <p>講座の紹介ページのデザイン見本。お悩み・講座の特徴・受講の流れ・料金の順に読める構成です。</p>
-          <p class="tech"><b>技術</b>HTML・CSS・JavaScript・Responsive</p>
+          <span>はじめての経理 オンライン講座（架空）</span>
         </a>
       </div>
     </div>
@@ -342,56 +323,86 @@
 
   <section class="sec" id="flow" aria-labelledby="flow-title">
     <div class="wrap">
-      <div class="sec-head"><h2 id="flow-title">進め方</h2></div>
-      <ol class="flow">
-        <li><span class="no" aria-hidden="true">1</span><p>まず、いまの作業の流れと、まとめたいExcelの形を伺います</p></li>
-        <li><span class="no" aria-hidden="true">2</span><p>対象の画面を確かめたうえで、できること・難しいこと、金額と納品予定日をお見積りでお伝えします</p></li>
-        <li><span class="no" aria-hidden="true">3</span><p>動く形で途中経過をお見せしながら仕上げます</p></li>
+      <h2 class="sec-title" id="flow-title">進め方</h2>
+      <ol class="steps">
+        <li><span class="no" aria-hidden="true">1</span><p>いまの作業の流れを伺います</p></li>
+        <li><span class="no" aria-hidden="true">2</span><p>できること・難しいこと、金額と日程をお見積りでお伝えします</p></li>
+        <li><span class="no" aria-hidden="true">3</span><p>途中で動く形をお見せしながら仕上げ、実際の業務で試していただいてからお渡しします</p></li>
       </ol>
-
-      <h3 class="deliver-h">お渡しの形</h3>
-      <ul class="deliver">
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9.5l4.5 4.5L16 4" fill="none" stroke="#c8501e" stroke-width="2.6"/></svg>画面つきのアプリ（Windowsのexe）と手順書</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9.5l4.5 4.5L16 4" fill="none" stroke="#c8501e" stroke-width="2.6"/></svg>ソースコード一式（ご希望の場合）</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9.5l4.5 4.5L16 4" fill="none" stroke="#c8501e" stroke-width="2.6"/></svg>正式な納品の前に、実際の業務で試していただける期間を設けます</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9.5l4.5 4.5L16 4" fill="none" stroke="#c8501e" stroke-width="2.6"/></svg>納品後30日間の保守</li>
-      </ul>
+      <p class="after">画面つきのアプリ（Windows）と手順書でお渡しします。納品後30日間の保守つきです。</p>
     </div>
   </section>
 
-  <section class="sec gray" id="profile" aria-labelledby="profile-title">
+  <section class="sec tint" id="profile" aria-labelledby="profile-title">
     <div class="wrap">
-      <div class="sec-head"><h2 id="profile-title">プロフィール</h2></div>
+      <h2 class="sec-title" id="profile-title">プロフィール</h2>
       <div class="profile">
         <div>
-          <p>業務の自動化（Python・Google Apps Script・Excel）と、Webサイトの制作（HTML・CSS・JavaScript）をしています。画面つきのアプリ（Windowsのexe）と手順書でお渡しし、正式な納品の前に、実際の業務で試していただける期間を設けています。</p>
-          <p>業務の自動化の事例は、お客様の名前を伏せて載せています。Web制作は、架空の会社・医院・講座を題材にした自主制作の見本です。専業のフリーランスとして、ココナラ・クラウドワークス・ランサーズでお仕事をお受けしています。</p>
+          <p class="profile-name">長原 京一</p>
+          <p class="profile-meta">ITエンジニア<br>大阪府八尾市</p>
         </div>
-        <div class="stack">
-          <h3>使う技術</h3>
-          <p>Python（Playwright・requests・pandas・openpyxl・tkinter・PyInstaller）、Google Apps Script、Excel VBA、HTML・CSS・JavaScript、WordPress、Next.js・TypeScript</p>
+        <div class="profile-body">
+          <p>業務の自動化とWebサイトの制作をしています。パソコンにくわしくない方が、毎日そのまま使える形でお渡しすることを大事にしています。</p>
+          <p class="tech">使う技術　Python・Google Apps Script・Excel VBA・HTML・CSS・JavaScript・WordPress・Next.js</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="contact" id="contact" aria-labelledby="contact-title">
+  <section class="sec" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <h2 id="contact-title">ご相談</h2>
-      <p>業務の自動化・Webサイト制作のご相談は、ココナラからどうぞ。</p>
-      <p>ココナラ・クラウドワークス・ランサーズで、お仕事をお受けしています。</p>
-      <div class="acts">
-        <a class="btn" href="https://coconala.com/users/5984428" target="_blank" rel="noopener noreferrer">ココナラで相談する<svg class="arw" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-        <a class="btn line" href="https://crowdworks.jp/public/employees/6892188" target="_blank" rel="noopener noreferrer">クラウドワークスのプロフィール</a>
-        <a class="btn line" href="https://www.lancers.jp/profile/SevenStarsJP_" target="_blank" rel="noopener noreferrer">ランサーズのプロフィール</a>
+      <div class="contact">
+        <h2 class="sec-title" id="contact-title">ご相談</h2>
+        <p>毎日めんどうに感じている作業があれば、そのままお書きください。できるかどうかからお答えします。</p>
+        <div class="mail">
+          <small>メール</small>
+          <a href="mailto:sevenstarsjp.office@gmail.com">sevenstarsjp.office@gmail.com</a>
+        </div>
+        <div class="other">
+          <p>ココナラ・クラウドワークス・ランサーズでもお受けしています。</p>
+          <div class="other-links">
+            <a href="https://coconala.com/users/5984428" target="_blank" rel="noopener noreferrer">ココナラ</a>
+            <a href="https://crowdworks.jp/public/employees/6892188" target="_blank" rel="noopener noreferrer">クラウドワークス</a>
+            <a href="https://www.lancers.jp/profile/SevenStarsJP_" target="_blank" rel="noopener noreferrer">ランサーズ</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
-
 </main>
 
-<footer class="foot">
-  <div class="wrap">© 2026 SevenStarsJP</div>
+<footer class="site-foot">
+  <div class="wrap">
+    <section class="legal" aria-labelledby="legal-title">
+      <h2 id="legal-title">特定商取引法に基づく表記</h2>
+      <dl>
+        <div><dt>氏名</dt><dd>長原 京一</dd></div>
+        <div><dt>所在地・電話番号</dt><dd>ご請求があれば遅滞なく開示します</dd></div>
+        <div><dt>メール</dt><dd>sevenstarsjp.office@gmail.com</dd></div>
+      </dl>
+    </section>
+    <p class="copy">© 2026 長原 京一</p>
+  </div>
 </footer>
+
+<script>
+  // メニューの開け閉め（幅が狭いときだけボタンが出る）
+  (function () {
+    var btn = document.getElementById('menu-btn');
+    var nav = document.getElementById('site-nav');
+    var head = document.getElementById('site-head');
+    function close() { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'メニューを開く'); }
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    function onScroll() { head.classList.toggle('scrolled', window.scrollY > 8); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
 </body>
 </html>

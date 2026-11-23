@@ -8,3 +8,7 @@ cases/*.html
 cases/*.css
 cases/*.py
 shop/src/
+
+# 確かめの台本（公開しない）
+tools/
+__pycache__/
