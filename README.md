@@ -35,11 +35,9 @@ SevenStarsJP のポートフォリオ。業務の自動化とWebサイト制作�
 
 ## Contact
 
-業務の自動化・Webサイト制作のご相談は、ココナラからどうぞ。
+ご相談はメールでお受けしています。
 
-- ココナラ: https://coconala.com/users/5984428
-- クラウドワークス: https://crowdworks.jp/public/employees/6892188
-- ランサーズ: https://www.lancers.jp/profile/SevenStarsJP_
+- メール: sevenstarsjp.office@gmail.com
 
 ---
 
